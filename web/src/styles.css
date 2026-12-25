@@ -1,0 +1,847 @@
+:root {
+  --ink: #0a1f3c;
+  --blue: #0b4ea2;
+  --yellow: #ffc72c;
+  --red: #c21a28;
+  --fog: #e9eef3;
+  --line: #c3ceda;
+  --muted: #46586e;
+  --mono: 'Overpass Mono', ui-monospace, monospace;
+  color-scheme: light;
+  font:
+    400 1rem/1.5 Overpass,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  accent-color: var(--blue);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+ol,
+pre,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--mono);
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 7rem;
+}
+
+main.narrow {
+  max-width: 30rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.empty {
+  max-width: 34rem;
+  padding: 2rem 0;
+}
+
+/* Controls */
+
+button,
+.button {
+  font: inherit;
+  font-weight: 600;
+  display: inline-block;
+  padding: 0.5rem 1rem 0.375rem;
+  border: 2px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+button.quiet,
+.button.quiet {
+  background: transparent;
+  color: var(--blue);
+}
+
+button.quiet:hover,
+.button.quiet:hover {
+  background: var(--fog);
+  color: var(--ink);
+}
+
+button.danger {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+button.danger.quiet {
+  background: transparent;
+  color: var(--red);
+  justify-self: start;
+}
+
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+input:not([type='range'], [type='radio']),
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  padding: 0.4375rem 0.625rem 0.3125rem;
+  border: 1px solid #6d7f94;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+}
+
+input.mono,
+textarea.mono {
+  font-family: var(--mono);
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: stretch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.actions.small button {
+  font-size: 0.875rem;
+  padding: 0.25rem 0.625rem 0.125rem;
+  border-width: 1px;
+}
+
+.problem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--red);
+  background: #fbe9ea;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.switch:hover {
+  background: none;
+}
+
+.switch-text {
+  width: 1.75rem;
+  text-align: left;
+  padding-top: 0.125rem;
+}
+
+.switch-track {
+  width: 3rem;
+  height: 1.625rem;
+  padding: 3px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.switch-track::before {
+  content: '';
+  display: block;
+  width: 1rem;
+  height: 100%;
+  background: var(--ink);
+  transition: transform 0.15s;
+}
+
+.switch[aria-checked='true'] .switch-track {
+  background: var(--yellow);
+}
+
+.switch[aria-checked='true'] .switch-track::before {
+  transform: translateX(1.375rem);
+}
+
+dialog {
+  max-width: 28rem;
+  margin: auto;
+  padding: 1.5rem;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+dialog[open] {
+  display: grid;
+  gap: 1rem;
+}
+
+dialog::backdrop {
+  background: rgb(10 31 60 / 0.6);
+}
+
+/* Page frame */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.topbar a {
+  color: #fff;
+}
+
+.topbar .brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  padding-top: 0.25rem;
+}
+
+.topbar select {
+  width: auto;
+  max-width: 14rem;
+}
+
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.topbar nav a {
+  padding: 0.375rem 0 0.125rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.topbar nav a:hover,
+.topbar nav a.active {
+  border-color: var(--yellow);
+}
+
+.topbar > :last-child:not(.brand) {
+  margin-left: auto;
+}
+
+/* The bar is yellow in production, so nobody mistakes it for the test side. */
+.environments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--fog);
+  font-size: 0.9375rem;
+}
+
+.environment-production .environments {
+  background: var(--yellow);
+}
+
+.environments nav {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.environments a {
+  padding: 0.25rem 0.75rem 0.125rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.environments a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.title h1 {
+  overflow-wrap: anywhere;
+}
+
+.title .actions {
+  margin-left: auto;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+}
+
+main > .panel {
+  margin-bottom: 1.25rem;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 0.875rem 1rem;
+  background: var(--fog);
+  font-size: 0.875rem;
+}
+
+/* The hoist: a rope on the left, one signal flag per row */
+
+.hoist {
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.hoist::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--ink);
+}
+
+.hoist > li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 14rem) auto;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  min-height: 5rem;
+  padding: 0.75rem 0 0.75rem 3px;
+}
+
+.hoist > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.hoist-text {
+  display: grid;
+}
+
+.hoist-text code {
+  font-size: 1.0625rem;
+}
+
+.signal {
+  display: block;
+  flex: none;
+  transform-origin: left center;
+  transition:
+    transform 0.25s ease-out,
+    filter 0.25s;
+}
+
+/* A switched off flag is rolled up against the rope. */
+.signal:not(.raised) {
+  transform: scaleX(0.16);
+  filter: grayscale(1);
+}
+
+/* Flag editor */
+
+.editor {
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+}
+
+.editor-main,
+.editor aside {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.power {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.rules {
+  display: grid;
+  gap: 1rem;
+}
+
+.rules:empty {
+  display: none;
+}
+
+.rules fieldset {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--line);
+}
+
+.rules legend {
+  padding: 0 0.375rem;
+  font-weight: 600;
+}
+
+.condition {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 9rem minmax(0, 1.4fr) auto;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.condition > span,
+.condition > .link {
+  padding-top: 0.5rem;
+}
+
+.values {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: start;
+}
+
+.values span {
+  display: flex;
+  gap: 0.375rem;
+  width: 100%;
+}
+
+.rule-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.rule-share input[type='number'] {
+  width: 5rem;
+}
+
+.percentage {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.percentage input {
+  width: 100%;
+}
+
+.percentage output {
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: right;
+  line-height: 1;
+  padding-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.crowd {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 5px;
+  max-width: 34rem;
+}
+
+.crowd span {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+}
+
+.crowd .in {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.verdict {
+  display: grid;
+  padding: 0.75rem 1rem;
+  background: var(--fog);
+}
+
+.verdict.on {
+  background: var(--yellow);
+}
+
+.save-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.875rem 1.25rem;
+  background: #fff;
+  border-top: 2px solid var(--ink);
+}
+
+.sdk-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.sdk-key code {
+  overflow-wrap: anywhere;
+  margin-right: auto;
+}
+
+/* History */
+
+.history {
+  margin: 1.25rem 0;
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 0.25rem 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.history-who {
+  text-align: right;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Welcome: the text and the flags on the left, the shop they control on the right */
+
+.welcome main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+  align-items: start;
+  max-width: 76rem;
+  padding-top: 3.5rem;
+}
+
+.welcome-text {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.welcome h1 {
+  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.welcome-text > p:not(.hint) {
+  font-size: 1.1875rem;
+  max-width: 38rem;
+}
+
+.welcome-demo {
+  display: contents;
+}
+
+.welcome-demo .shop {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.welcome-demo .hoist > li {
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  min-height: 5rem;
+}
+
+/* The sample shop looks different on purpose: it stands for a customer's website. */
+
+.shop {
+  --shop: #1d5c46;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: #1c2b25;
+  background: #fff;
+}
+
+.shop header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  align-items: baseline;
+}
+
+.shop header strong {
+  font-size: 1.25rem;
+  color: var(--shop);
+}
+
+.shop header span,
+.shop small {
+  font-size: 0.875rem;
+  color: #55655e;
+}
+
+.shop-sale {
+  padding: 0.625rem 0.875rem 0.5rem;
+  border-radius: 8px;
+  background: #f9d8d3;
+  font-weight: 600;
+}
+
+.shop-products li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.shop-products small {
+  display: block;
+}
+
+.shop-swatch {
+  height: 2.5rem;
+  border-radius: 8px;
+}
+
+.shop-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-price s {
+  color: #55655e;
+  margin-right: 0.25rem;
+}
+
+.shop-delivery {
+  padding-top: 0.75rem;
+  border-top: 1px solid #dfe6e2;
+}
+
+.shop-checkout {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.shop-boxes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.shop-boxes span {
+  padding: 0.625rem 0.75rem 0.5rem;
+  border: 1px solid #b9c6c0;
+  border-radius: 8px;
+  color: #55655e;
+}
+
+.shop button {
+  border-radius: 8px;
+  border-color: var(--shop);
+  background: var(--shop);
+}
+
+.shop-page {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+}
+
+.customers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  border: 0;
+}
+
+.customers legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.customers label {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.shop-status {
+  padding-left: 0.875rem;
+  border-left: 4px solid var(--line);
+  color: var(--muted);
+}
+
+.shop-status.live {
+  border-color: var(--blue);
+}
+
+.shop-status.retrying,
+.shop-status.rejected {
+  border-color: var(--red);
+}
+
+@media (max-width: 52rem) {
+  .editor,
+  .welcome main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .welcome-demo .shop {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hoist > li {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+
+  .audience {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .hoist > li > .switch {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .condition {
+    grid-template-columns: 1.75rem minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .condition .values {
+    grid-column: 2 / -1;
+  }
+
+  .condition > .link {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .history li {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .history-who {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (max-width: 30rem) {
+  .crowd {
+    grid-template-columns: repeat(20, 1fr);
+  }
+
+  .welcome main {
+    padding-top: 2rem;
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
