@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    ports: ['8000:8000']
+    environment:
+      DATABASE_URL: postgresql://flaghoist:flaghoist@db:5432/flaghoist
+      SECURE_COOKIES: 'false'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    ports: ['127.0.0.1:5432:5432']
+    environment:
+      POSTGRES_USER: flaghoist
+      POSTGRES_PASSWORD: flaghoist
+      POSTGRES_DB: flaghoist
+    volumes: ['data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'flaghoist']
+      interval: 2s
+      retries: 20
+
+volumes:
+  data:

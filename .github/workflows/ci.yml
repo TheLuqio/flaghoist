@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+
+env:
+  DATABASE_URL: postgresql://flaghoist:flaghoist@localhost:5432/flaghoist
+  TEST_DATABASE_URL: postgresql://flaghoist:flaghoist@localhost:5432/flaghoist
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: flaghoist
+          POSTGRES_PASSWORD: flaghoist
+          POSTGRES_DB: flaghoist
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U flaghoist" --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: server/pyproject.toml
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: pip install -e './server[dev]'
+      - run: npm ci
+
+      - name: Check the server code
+        working-directory: server
+        run: ruff check . && ruff format --check . && mypy
+      - name: Test the server
+        working-directory: server
+        run: pytest
+      - name: Check that the migrations match the models
+        working-directory: server
+        run: alembic check
+
+      - name: Check the TypeScript code
+        run: npm run check
+      - name: Test the SDK and the dashboard
+        run: npm test
+      - run: npm run build
+
+      - run: npx playwright install --with-deps chromium
+      - name: Test the whole system in a browser
+        run: npm run e2e -w web
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start with Docker Compose
+        run: |
+          docker compose up --build --detach
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+          curl --fail --silent --show-error --request POST http://localhost:8000/api/auth/demo
+          curl --fail --silent --show-error http://localhost:8000/ | grep --quiet '<title>Flaghoist</title>'
