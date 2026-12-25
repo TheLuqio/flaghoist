@@ -126,12 +126,8 @@ def update_settings(
     flag: Flag,
     data: SettingsUpdate,
 ) -> FlagSettings:
-    db.execute(
-        update(Environment)
-        .where(Environment.id == environment.id)
-        .values(revision=Environment.revision + 1)
-        .execution_options(synchronize_session=False)
-    )
+    # Every change locks the environment before the flag. One fixed order means no deadlocks.
+    db.execute(select(Environment.id).where(Environment.id == environment.id).with_for_update())
     current = db.scalar(
         select(FlagSettings)
         .where(FlagSettings.flag_id == flag.id, FlagSettings.environment_id == environment.id)
@@ -147,6 +143,14 @@ def update_settings(
         )
     before = FlagRules.model_validate(current, extra="ignore").model_dump()
     after = data.model_dump(exclude={"version"})
+    if after == before:
+        return current
+    db.execute(
+        update(Environment)
+        .where(Environment.id == environment.id)
+        .values(revision=Environment.revision + 1)
+        .execution_options(synchronize_session=False)
+    )
     current.enabled = data.enabled
     current.percentage = data.percentage
     current.rules = after["rules"]

@@ -98,9 +98,15 @@ def test_history_shows_what_changed_and_survives_deletion(shop: Shop) -> None:
     assert changed["after"] == {"enabled": True, "percentage": 40, "rules": []}
 
 
+def test_saving_without_changes_is_not_history(shop: Shop) -> None:
+    assert shop.save(percentage=40).json()["version"] == 2
+    assert shop.save(version=2, percentage=40).json()["version"] == 2
+    assert len(shop.client.get(f"{shop.url}/history").json()["entries"]) == 3
+
+
 def test_history_comes_in_pages(shop: Shop) -> None:
     for version in range(1, 56):
-        assert shop.save(version=version).status_code == 200
+        assert shop.save(version=version, percentage=version).status_code == 200
     first = shop.client.get(f"{shop.url}/history").json()
     second = shop.client.get(f"{shop.url}/history?before={first['next_before']}").json()
     ids = [entry["id"] for entry in first["entries"] + second["entries"]]

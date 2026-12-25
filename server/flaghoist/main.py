@@ -6,12 +6,10 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import text
 
 from flaghoist.api import auth, projects, sdk
 from flaghoist.broadcast import Broadcaster
 from flaghoist.config import settings
-from flaghoist.db import Db
 
 
 @asynccontextmanager
@@ -56,8 +54,9 @@ app.include_router(sdk.router)
 
 
 @app.get("/health", tags=["Operations"])
-def health(db: Db) -> dict[str, str]:
-    db.execute(text("SELECT 1"))
+def health() -> dict[str, str]:
+    """Leaves the database alone. Hosts call this every few seconds, which would keep a free
+    database awake and use up its hours."""
     return {"status": "ok"}
 
 
