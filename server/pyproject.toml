@@ -1,0 +1,39 @@
+[project]
+name = "flaghoist-server"
+version = "0.1.0"
+description = "Feature flag service: API, rollout logic and live updates"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.16,<2",
+    "argon2-cffi>=25.1,<26",
+    "fastapi>=0.120,<1",
+    "mmh3>=5.1,<6",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic-settings>=2.10,<3",
+    "sqlalchemy>=2.0.40,<3",
+    "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.28,<1", "mypy>=1.17", "pytest>=8.4", "ruff>=0.12"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["flaghoist", "flaghoist.api"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+packages = ["flaghoist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
