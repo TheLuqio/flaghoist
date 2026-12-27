@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/TheLuqio/flaghoist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TheLuqio/flaghoist/actions/workflows/ci.yml)
 
+**[Try the live demo](https://flaghoist-production.up.railway.app)**, no account needed.
+
 A feature flag service. It switches parts of an app on and off while the app is running:
 start with 5% of your users, watch what happens, then go to everyone or back to nobody.
 
@@ -129,8 +131,19 @@ The server tests use a database called `flaghoist_test`. Create it once with
 
 ## Deploy it for free
 
-1. Create a free PostgreSQL database on [Neon](https://neon.com) and copy its connection string.
-2. On [Render](https://render.com), choose **New > Blueprint**, pick this repository and paste the
-   connection string as `DATABASE_URL`.
+The live demo runs on [Railway](https://railway.com), with its database on
+[Neon](https://neon.com). Neither needs a credit card.
 
-Render puts free apps to sleep after 15 minutes without visitors. The next visit takes about a minute.
+1. Create a free PostgreSQL database on Neon and copy its connection string.
+2. On Railway, create a project from this repository. It finds the `Dockerfile` by itself.
+3. Add these variables, then deploy:
+
+   | Variable       | Value                                                                  |
+   | -------------- | ---------------------------------------------------------------------- |
+   | `DATABASE_URL` | The connection string from Neon                                        |
+   | `ALLOW_SIGNUP` | `false`, so visitors use the demo. Set it to `true` to make an account |
+   | `PORT`         | `8000`                                                                 |
+
+4. Under **Settings > Networking**, generate a domain with the target port `8000`.
+
+The repository also has a `render.yaml` for [Render](https://render.com), which may ask for a card.
